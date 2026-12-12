@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/12 — لنغم، من أحمد</title>
+  <meta name="description" content="12/12 — لنغم، من أحمد." />
+  <meta name="theme-color" content="#0c0b10" />
+
+  <!-- Fonts: Amiri (classic editorial Arabic serif), Cairo (clean Arabic UI), JetBrains Mono (dates & ticking counter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-sealed">
+  <!-- Ambient starlight + wax sparkle canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 1: THE SEALED 12/12 ENVELOPE
+       ========================================================= -->
+  <section id="envelope-stage" class="envelope-stage" aria-label="رسالة 12/12 لنغم من أحمد">
+    <div class="stage-top-meta">
+      <span class="mono-tag" dir="ltr">12 · 12 · 2026</span>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span class="ar-tag">حاجة بسيطة ليكي</span>
+    </div>
+
+    <div class="envelope-wrapper">
+      <div id="envelope" class="envelope">
+        <!-- Back interior of envelope -->
+        <div class="envelope-back"></div>
+
+        <!-- Inner letter peeking & sliding out -->
+        <div class="envelope-letter-preview" aria-hidden="true">
+          <div class="preview-header">
+            <span class="preview-date" dir="ltr">12 · 12 · 2026</span>
+            <span class="preview-to">نغومتي ولا نونتي،</span>
+          </div>
+          <div class="preview-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="short"></span>
+          </div>
+        </div>
+
+        <!-- Left & right diagonal folds -->
+        <div class="envelope-pocket-left" aria-hidden="true"></div>
+        <div class="envelope-pocket-right" aria-hidden="true"></div>
+
+        <!-- Bottom fold -->
+        <div class="envelope-pocket-bottom" aria-hidden="true">
+          <div class="envelope-address">
+            <span class="address-label">إلى</span>
+            <span class="address-name">نغم</span>
+            <span class="address-from">من أحمد</span>
+          </div>
+        </div>
+
+        <!-- Postage stamp (bottom corner clear of flap) -->
+        <div class="envelope-stamp" aria-hidden="true" dir="ltr">
+          <span class="stamp-num">12/12</span>
+          <span class="stamp-sub">2026</span>
+        </div>
+
+        <!-- 3D Top Flap -->
+        <div class="envelope-flap" aria-hidden="true">
+          <div class="flap-front"></div>
+          <div class="flap-inside"></div>
+        </div>
+
+        <!-- Crimson Wax Seal -->
+        <button
+          id="wax-seal"
+          type="button"
+          class="wax-seal"
+          aria-label="افتحي الختم"
+        >
+          <span class="seal-rim"></span>
+          <span class="seal-monogram" dir="ltr">A · N</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="stage-prompt">
+      <button id="open-btn" type="button" class="open-cta">
+        <span>افتحي الرسالة</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="m12 5-7 7 7 7"></path>
+        </svg>
+      </button>
+      <p class="stage-hint">علّي الصوت عشان تسمعي الأغاني</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: THE UNFOLDED 12/12 EXPERIENCE
+       ========================================================= -->
+  <main id="letter-experience" class="letter-experience" hidden>
+    <!-- Top subtle bar -->
+    <header class="site-header">
+      <div class="header-inner">
+        <span class="brand-mark" dir="ltr"><span>A</span><span class="brand-amp">·</span><span>N</span></span>
+        <nav class="header-nav" aria-label="أقسام الصفحة">
+          <a href="#letter-section">الرسالة</a>
+          <a href="#memories-section">الصور</a>
+          <a href="#soundtrack-section">الأغاني</a>
+          <a href="#twelve-section">12 حاجة</a>
+        </nav>
+        <span class="header-date mono-tag" dir="ltr">12 · 12 · 2026</span>
+      </div>
+    </header>
+
+    <!-- 1. HERO + LIVE COUNTER SINCE 24/09/2026 -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">12 / 12 · لنغم</p>
+          <h1 class="hero-title">
+            <span id="hero-headline-main">لـ نغم.. أحلى</span>
+            <em id="hero-headline-italic" class="hero-italic">نغمة في حياتي.</em>
+          </h1>
+          <p id="hero-subtext" class="hero-subtext"></p>
+          <div class="hero-actions">
+            <a href="#letter-section" class="btn-primary">اقري الكلام</a>
+            <button id="hero-play-btn" type="button" class="btn-ghost">
+              <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              <span>اسمعي الأغاني</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Ticking Counter Panel -->
+        <aside class="counter-panel" aria-label="الوقت من أول يوم كلمتك فيه">
+          <div class="counter-header">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="ar-tag">من أول يوم كلمتك فيه</span>
+          </div>
+          <div class="counter-grid" id="live-counter">
+            <div class="counter-unit">
+              <span class="counter-val" id="cnt-days" dir="ltr">--</span>
+              <span class="counter-lbl">يوم</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-val" id="cnt-hours" dir="ltr">--</span>
+              <span class="counter-lbl">ساعة</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-val" id="cnt-mins" dir="ltr">--</span>
+              <span class="counter-lbl">دقيقة</span>
+            </div>
+            <div class="counter-unit">
+              <span class="counter-val" id="cnt-secs" dir="ltr">--</span>
+              <span class="counter-lbl">ثانية</span>
+            </div>
+          </div>
+          <div class="counter-footer">
+            <span class="mono-tag" dir="ltr">24 · 09 · 2026</span>
+            <span class="counter-arrow" aria-hidden="true">←</span>
+            <span class="ar-tag">ولسه مكملين</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. THE STATIONERY LOVE LETTER -->
+    <section id="letter-section" class="letter-section reveal">
+      <div class="container">
+        <article class="stationery-sheet" aria-label="رسالة من أحمد لنغم">
+          <div class="sheet-top-bar">
+            <span class="sheet-postmark mono-tag" dir="ltr">12 / 12</span>
+            <span id="letter-date" class="sheet-date ar-tag">12 ديسمبر 2026</span>
+          </div>
+
+          <h2 id="letter-salutation" class="letter-salutation">نغومتي ولا نونتي،</h2>
+
+          <div id="letter-body" class="letter-body"></div>
+
+          <footer class="letter-signoff">
+            <div class="signoff-text">
+              <span id="letter-closing" class="closing-word">دايماً معاكي،</span>
+              <span id="letter-signature" class="signature-name">أحمد</span>
+            </div>
+            <div class="mini-seal" aria-hidden="true" dir="ltr">A·N</div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. OUR MOMENTS (PURE PHOTO SPREAD) -->
+    <section id="memories-section" class="memories-section reveal">
+      <div class="container">
+        <div id="photo-spread" class="photo-spread"></div>
+      </div>
+    </section>
+
+    <!-- 4. THREE SONGS SOUNDTRACK (INTERACTIVE VINYL + YOUTUBE PLAYER) -->
+    <section id="soundtrack-section" class="soundtrack-section reveal">
+      <div class="container">
+        <div class="soundtrack-shell">
+          <!-- Vinyl & active track details -->
+          <div class="vinyl-stage">
+            <div class="vinyl-turntable">
+              <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label">
+                  <span class="vinyl-label-top" dir="ltr">12 / 12</span>
+                  <span class="vinyl-label-center" dir="ltr">A · N</span>
+                  <span class="vinyl-label-bot" dir="ltr">SIDE A</span>
+                </div>
+              </div>
+              <div id="tonearm" class="tonearm" aria-hidden="true"></div>
+            </div>
+
+            <div class="now-playing-meta">
+              <div class="eq-bars" id="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <p id="active-track-title" class="active-track-title">ويلي</p>
+                <p id="active-track-artist" class="active-track-artist">الشامي</p>
+              </div>
+            </div>
+
+            <p id="active-track-note" class="active-track-note"></p>
+
+            <div class="player-controls" dir="ltr">
+              <button id="prev-track-btn" type="button" class="ctrl-btn" aria-label="الأغنية اللي قبلها">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+                </svg>
+              </button>
+              <button id="play-pause-btn" type="button" class="ctrl-btn ctrl-play" aria-label="تشغيل أو إيقاف الأغنية">
+                <svg id="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <svg id="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+              </button>
+              <button id="next-track-btn" type="button" class="ctrl-btn" aria-label="الأغنية اللي بعدها">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path>
+                </svg>
+              </button>
+              <a
+                id="yt-external-link"
+                class="yt-link"
+                dir="rtl"
+                href="https://www.youtube.com/watch?v=tPDCyqws4Ck"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                افتحيها على يوتيوب ↗
+              </a>
+            </div>
+
+            <p id="player-status-msg" class="player-status-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- Tracklist & Embedded Video Frame -->
+          <div class="playlist-column">
+            <div class="playlist-head">
+              <h2 class="section-title">3 أغاني ليكي.</h2>
+              <p class="section-lead">اختاري أي أغنية من هنا وهتشتغل على طول.</p>
+            </div>
+
+            <div id="track-list" class="track-list" role="list"></div>
+
+            <!-- Compact YouTube video stage -->
+            <div class="yt-frame-wrap">
+              <div id="yt-player-host"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 12 LITTLE THINGS FOR 12/12 -->
+    <section id="twelve-section" class="twelve-section reveal">
+      <div class="container">
+        <div class="twelve-header">
+          <div>
+            <p class="eyebrow">12 حاجة ليوم 12/12</p>
+            <h2 class="section-title">12 حاجة بحبها فيكي.</h2>
+          </div>
+          <div class="twelve-controls">
+            <span id="opened-count" class="ar-tag opened-count">0 / 12 اتفتحوا</span>
+            <button id="reveal-all-btn" type="button" class="btn-subtle">افتحيهم كلهم</button>
+          </div>
+        </div>
+
+        <div id="twelve-grid" class="twelve-grid"></div>
+
+        <!-- Unlocked when all 12 cards are opened -->
+        <div id="secret-ps" class="secret-ps" hidden>
+          <span class="secret-badge ar-tag">ملاحظة أخيرة · 12 / 12</span>
+          <p id="secret-ps-text" class="secret-ps-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CLOSING FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-dates mono-tag" dir="ltr">24 · 09 · 2026 &nbsp;—&nbsp; 12 · 12 · 2026 &nbsp;—&nbsp; ∞</p>
+        <p class="footer-dedication">معمول بكل حب لنغم، من أحمد.</p>
+        <div class="footer-actions">
+          <button id="replay-envelope-btn" type="button" class="btn-subtle">اعيدي الفتح من الأول</button>
+          <button id="print-letter-btn" type="button" class="btn-subtle">احفظيه كـ PDF</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Mini Music Bar (visible once envelope opens) -->
+  <div id="mini-player" class="mini-player" hidden aria-label="التحكم السريع في الأغاني">
+    <button id="mini-play-btn" type="button" class="mini-disc-btn" aria-label="تشغيل أو إيقاف">
+      <span id="mini-disc" class="mini-disc" aria-hidden="true"></span>
+    </button>
+    <a href="#soundtrack-section" class="mini-info">
+      <span id="mini-title" class="mini-title">ويلي</span>
+      <span id="mini-artist" class="mini-artist">الشامي</span>
+    </a>
+    <button id="mini-next-btn" type="button" class="mini-next" aria-label="الأغنية اللي بعدها">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Native HTML <dialog> Photo Lightbox -->
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-label="عرض الصورة كاملة">
+    <div class="lightbox-card">
+      <button id="lightbox-close" type="button" class="lightbox-close" aria-label="اقفلي الصورة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
