@@ -695,13 +695,13 @@
           </div>
         </section>
 
-        <!-- 5. BORDERLESS 3D INTERACTIVE STAR-CATCHING GAME ("فخور بيكي") -->
+        <!-- 5. BORDERLESS 3D INTERACTIVE STAR-CATCHING GAME ("6 نجوم ليكي") -->
         <section id="proud-section" class="section-block reveal">
           <div class="container">
             <div class="stars-game-header">
               <div>
                 <h2 class="section-title">صيدي الـ 6 نجوم في السما.</h2>
-                <p class="section-lead">كل نجمة 3D فيها حاجة مخلياني فخور بيكي أوي.</p>
+                <p class="section-lead">كل نجمة 3D فيها حاجة حلوة بحبها فيكي.</p>
               </div>
               <span id="stars-score-pill" class="stars-score-pill">0 / 6 نجوم</span>
             </div>
@@ -785,7 +785,7 @@
         <footer class="site-footer">
           <div class="container footer-inner">
             <p class="mono-tag" dir="ltr">24 · 09 · 2026 &nbsp;—&nbsp; 01 · 01 · 2027 &nbsp;—&nbsp; ∞</p>
-            <p class="footer-dedication">كل سنة وانتي أغلى ما في حياتي يا نغم — أحمد.</p>
+            <p class="footer-dedication">كل سنة وانتي بخير ومنوّرة أيامي يا نغم — أحمد.</p>
             <div class="footer-actions">
               <button id="footer-fireworks-btn" type="button" class="btn-subtle">ألعاب نارية تاني</button>
               <button id="footer-pdf-btn" type="button" class="btn-subtle">احفظي الرسالة كـ PDF</button>
