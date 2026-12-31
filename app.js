@@ -713,7 +713,7 @@
             <!-- Clean Floating Reveal Panel -->
             <div class="stars-reveal-panel" aria-live="polite">
               <h3 id="stars-reveal-title" class="stars-reveal-title">اختاري أول نجمة فوق</h3>
-              <p id="stars-reveal-text" class="stars-reveal-text">كل نجمة هتلمسيها في الـ 3D هتنور دهبي وتوصّل اللي بعدها.</p>
+              <p id="stars-reveal-text" class="stars-reveal-text">كل نجمة هتلمسيها في الـ 3D هتلمع وتوصّل اللي بعدها.</p>
               <div class="stars-game-actions">
                 <button id="catch-next-star-btn" type="button" class="btn-outline">صيدي النجمة الجاية</button>
               </div>
