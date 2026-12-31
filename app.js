@@ -618,8 +618,7 @@
             <nav class="header-nav" aria-label="أقسام الصفحة">
               <a href="#letter-section">الرسالة</a>
               ${hasPhotos ? '<a href="#photos-section">الصور</a>' : ""}
-              <a href="#story-section">حكايتنا</a>
-              <a href="#proud-section">فخور بيكي</a>
+              <a href="#proud-section">النجوم</a>
               <a href="#music-section">الأغاني</a>
               <a href="#wish-section">أمنيتك</a>
             </nav>
@@ -685,14 +684,14 @@
           </div>
         </section>
 
-        <!-- 4. OUR 2026 -> 2027 STORY TIMELINE -->
-        <section id="story-section" class="section-block reveal">
+        <!-- 4. MONUMENTAL CINEMA BREATH (Live Days Count Since 24/09/2026) -->
+        <section class="days-breath-section reveal" aria-label="عدد الأيام منذ أول رسالة">
           <div class="container">
-            <div class="section-heading">
-              <h2 class="section-title">إزاي 2026 بقت أحلى سنة بوجودك.</h2>
-              <p class="section-lead">أربع محطات عمرهم ما هيتنسوا.</p>
+            <div class="days-breath">
+              <span id="days-together-num" class="days-hero-num" dir="ltr">99</span>
+              <p class="days-hero-caption">يوم عدّوا من أول رسالة.. ولسه أجمل أيامنا جاية في 2027.</p>
+              <span class="mono-tag days-hero-sub" dir="ltr">24 · 09 · 2026 &nbsp;→&nbsp; ∞</span>
             </div>
-            <div class="timeline-track" id="timeline-host"></div>
           </div>
         </section>
 
@@ -928,20 +927,14 @@
       });
     }
 
-    // Story Timeline (Editorial Chapter Index)
-    const timelineHost = document.getElementById("timeline-host");
-    CFG.timeline.forEach((step) => {
-      const el = document.createElement("div");
-      el.className = "timeline-step";
-      el.innerHTML = `
-        <span class="mono-tag timeline-date" dir="ltr">${step.date}</span>
-        <div>
-          <h3 class="timeline-title">${step.title}</h3>
-          <p class="timeline-body">${step.body}</p>
-        </div>
-      `;
-      timelineHost.appendChild(el);
-    });
+    // Monumental Live Days Count Since 24/09/2026
+    const daysEl = document.getElementById("days-together-num");
+    if (daysEl) {
+      const startMs = Date.parse("2026-09-24T00:00:00+02:00");
+      const nowMs = getVerifiedNowMs() ?? Date.now();
+      const daysSince = Math.max(99, Math.floor((nowMs - startMs) / 86400000));
+      daysEl.textContent = String(daysSince);
+    }
 
     // Borderless 3D Interactive Star-Catching Game
     initStarsGame3D();
