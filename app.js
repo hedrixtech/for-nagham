@@ -627,35 +627,35 @@
           </div>
         </header>
 
-        <!-- 1. CINEMATIC HERO (Zero eyebrow — headline carries full weight!) -->
+        <!-- 1. PINTEREST EDITORIAL COVER HERO -->
         <section class="hero-section">
-          <div class="container hero-grid">
-            <div data-parallax="-0.14">
+          <div class="container">
+            <div class="hero-editorial" data-parallax="-0.1">
+              <span class="hero-year-outline" dir="ltr" aria-hidden="true">2027</span>
               <h1 class="hero-title">
                 <span>${CFG.hero.headlineBefore}</span>
                 <em class="gold-italic">${CFG.hero.headlineAccent}</em>
               </h1>
+              <div class="hero-date-ribbon">
+                <span class="mono-tag" dir="ltr">24 · 09 · 2026</span>
+                <span class="gold-dot" aria-hidden="true"></span>
+                <span class="mono-tag" dir="ltr">01 · 01 · 2027</span>
+              </div>
               <p class="hero-subtext">${CFG.hero.subtext}</p>
               <div class="hero-actions">
                 <a href="#letter-section" class="btn-gold">اقري رسالتي ليكي</a>
                 <button id="hero-music-btn" type="button" class="btn-outline">اسمعي الأغاني</button>
                 <button id="hero-fireworks-btn" type="button" class="btn-subtle">ألعاب نارية</button>
               </div>
-            </div>
-
-            <div class="hero-crest-wrap" data-parallax="0.16">
-              <aside id="hero-tilt-card" class="hero-crest-card" aria-label="بداية سنة 2027">
-                <span class="mono-tag" dir="ltr">01 · 01 · 2027</span>
-                <span class="crest-year" dir="ltr">2027</span>
-                <span class="crest-line" aria-hidden="true"></span>
-                <p class="crest-caption">كل سنة وانتي أجمل ما في حياتي يا نغم</p>
-                <span class="mono-tag" dir="ltr">24 · 09 · 2026 &nbsp;→&nbsp; 2027</span>
-              </aside>
+              <div class="hero-scroll-cue" aria-hidden="true">
+                <span class="scroll-thread"></span>
+                <span>انزلي لتحت</span>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- 2. PURE ARABIC LETTER SHEET + EGYPTIAN NOTE AT TOP -->
+        <!-- 2. HEIRLOOM MANUSCRIPT PURE ARABIC LETTER SHEET + EGYPTIAN NOTE -->
         <section id="letter-section" class="letter-section reveal">
           <div class="container">
             <article class="letter-sheet" data-parallax="-0.06" aria-label="رسالة رأس السنة من أحمد لنغم">
@@ -664,6 +664,7 @@
                 <span class="ar-tag">${CFG.letter.dateLabel}</span>
               </div>
               <p class="letter-fusha-note">${CFG.letter.arabicStyleNote}</p>
+              <div class="letter-ornament" aria-hidden="true">✦</div>
               <h2 class="letter-salutation">${CFG.letter.salutation}</h2>
               <div class="letter-body" id="letter-body-host"></div>
               <footer class="letter-signoff">
@@ -721,16 +722,29 @@
           </div>
         </section>
 
-        <!-- 6. THREE SONGS SOUNDTRACK -->
+        <!-- 6. PINTEREST LUXURY DARK-GOLD VINYL SOUNDTRACK -->
         <section id="music-section" class="section-block reveal">
           <div class="container">
+            <div class="section-heading">
+              <h2 class="section-title">3 أغاني لأول ليلة في 2027.</h2>
+              <p class="section-lead">اختاري أي أغنية وهتشتغل على طول.</p>
+            </div>
             <div class="music-shell">
-              <div class="music-left">
-                <div>
-                  <h2 class="section-title">3 أغاني لأول ليلة في 2027.</h2>
-                  <p class="section-lead">اختاري أي أغنية وهتشتغل على طول.</p>
+              <div class="vinyl-column">
+                <div class="vinyl-turntable" aria-hidden="true">
+                  <div id="vinyl-disc" class="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-label">
+                      <span class="vinyl-label-center" dir="ltr">A · N</span>
+                      <span class="vinyl-label-year" dir="ltr">2027</span>
+                    </div>
+                  </div>
+                  <div id="vinyl-tonearm" class="vinyl-tonearm"></div>
                 </div>
-                <div class="track-list" id="track-list-host" role="list"></div>
+                <div>
+                  <p id="vinyl-now-title" class="vinyl-now-title">${CFG.songs[0].title}</p>
+                  <p id="vinyl-now-artist" class="vinyl-now-artist">${CFG.songs[0].artist}</p>
+                </div>
                 <div class="music-controls-row" dir="ltr">
                   <button id="m-prev" type="button" class="ctrl-circle" aria-label="الأغنية السابقة">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path></svg>
@@ -746,8 +760,11 @@
                 </div>
                 <p id="m-status" class="player-status" role="status" aria-live="polite"></p>
               </div>
-              <div class="yt-stage">
-                <div id="yt-player-host"></div>
+              <div class="music-left">
+                <div class="track-list" id="track-list-host" role="list"></div>
+                <div class="yt-stage">
+                  <div id="yt-player-host"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -911,16 +928,17 @@
       });
     }
 
-    // Story Timeline
+    // Story Timeline (Editorial Chapter Index)
     const timelineHost = document.getElementById("timeline-host");
     CFG.timeline.forEach((step) => {
       const el = document.createElement("div");
       el.className = "timeline-step";
       el.innerHTML = `
-        <span class="timeline-node" aria-hidden="true"></span>
         <span class="mono-tag timeline-date" dir="ltr">${step.date}</span>
-        <h3 class="timeline-title">${step.title}</h3>
-        <p class="timeline-body">${step.body}</p>
+        <div>
+          <h3 class="timeline-title">${step.title}</h3>
+          <p class="timeline-body">${step.body}</p>
+        </div>
       `;
       timelineHost.appendChild(el);
     });
@@ -1050,12 +1068,20 @@
     const miniTitle = document.getElementById("mini-title");
     const miniArtist = document.getElementById("mini-artist");
     const autoplayToast = document.getElementById("autoplay-toast");
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const vinylTonearm = document.getElementById("vinyl-tonearm");
+    const vinylNowTitle = document.getElementById("vinyl-now-title");
+    const vinylNowArtist = document.getElementById("vinyl-now-artist");
 
     function syncUI() {
       const song = CFG.songs[currentTrack];
       ytLink.href = `https://www.youtube.com/watch?v=${song.youtubeId}`;
       miniTitle.textContent = song.title;
       miniArtist.textContent = song.artist;
+      if (vinylNowTitle) vinylNowTitle.textContent = song.title;
+      if (vinylNowArtist) vinylNowArtist.textContent = song.artist;
+      if (vinylDisc) vinylDisc.classList.toggle("is-spinning", isPlaying);
+      if (vinylTonearm) vinylTonearm.classList.toggle("is-playing", isPlaying);
 
       playSvg.toggleAttribute("hidden", isPlaying);
       pauseSvg.toggleAttribute("hidden", !isPlaying);
