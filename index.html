@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2027 — لنغم، من أحمد</title>
   <meta name="description" content="مفاجأة رأس السنة 2027 لنغم من أحمد — تفتح في أول ثانية من السنة الجديدة." />
-  <meta name="theme-color" content="#060914" />
+  <meta name="theme-color" content="#050814" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,27 +13,41 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2027-3d" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body class="is-locked">
-  <!-- Ambient Background Starfield -->
-  <canvas id="celestial-canvas" aria-hidden="true"></canvas>
+  <!-- Layer 1: Three.js 3D Celestial Armillary Observatory & Scroll-Driven Deep Space -->
+  <div id="webgl-host" class="webgl-host" aria-hidden="true"></div>
 
-  <!-- Foreground Effects Canvas (Fireworks, Sparks, Sky Lanterns — strictly ON TOP of all elements) -->
+  <!-- Layer 2: Cinematic Subtle Film Vignette -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- Layer 3 (TOP z-index 95): Foreground Fireworks, Golden Sparks & Sky Lanterns ON TOP of all elements -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Horizon Line (unlocked view) -->
+  <div id="scroll-progress" class="scroll-progress" hidden aria-hidden="true"></div>
 
   <!-- Private Preview Control Bar (ONLY shown when ?preview=ahmed2027 is in URL) -->
   <div id="preview-bar" class="preview-bar" hidden>
-    <span class="preview-pill">وضع المعاينة الخاصة لأحمد</span>
+    <span class="preview-pill">معاينة أحمد</span>
     <div class="preview-actions">
-      <button id="preview-5s-btn" type="button" class="preview-btn">جرّب آخر 5 ثواني</button>
+      <button id="preview-5s-btn" type="button" class="preview-btn">آخر 5 ثواني</button>
       <button id="preview-unlock-btn" type="button" class="preview-btn preview-btn-gold">افتح 2027 فوراً</button>
-      <button id="preview-lock-btn" type="button" class="preview-btn">ارجع للقفل الحقيقي</button>
+      <button id="preview-lock-btn" type="button" class="preview-btn">ارجع للقفل</button>
     </div>
   </div>
 
   <!-- =========================================================
-       STAGE 1: STRICT NEW YEAR MIDNIGHT LOCK SCREEN
+       STAGE 1: STRICT REAL-TIME MIDNIGHT LOCKDOWN + 3D ARMILLARY SPHERE
        ========================================================= -->
   <section id="lock-stage" class="lock-stage" aria-label="العد التنازلي لأول ثانية في 2027">
     <div class="lock-top-meta">
@@ -43,26 +57,15 @@
     </div>
 
     <div class="lock-center">
-      <!-- Celestial Clockwork Emblem -->
-      <div class="astrolabe-wrap" aria-hidden="true">
-        <svg class="astrolabe-svg" viewBox="0 0 220 220">
-          <circle class="ring-outer" cx="110" cy="110" r="102" />
-          <circle class="ring-dashed" cx="110" cy="110" r="88" />
-          <circle id="seconds-arc" class="ring-progress" cx="110" cy="110" r="96" />
-        </svg>
-        <div class="astrolabe-core">
-          <span class="core-monogram" dir="ltr">A · N</span>
-          <span class="core-year" dir="ltr">2027</span>
-        </div>
-      </div>
+      <!-- Precision Countdown framed transparently over the live 3D Golden Armillary Sphere -->
+      <div class="lock-monogram-badge" dir="ltr">A · N</div>
 
       <h1 class="lock-title">
         <span id="lock-title-before">لـ نغم.. استني</span>
         <em id="lock-title-accent" class="gold-italic">أول ثانية في 2027.</em>
       </h1>
-      <p id="lock-subtitle" class="lock-subtitle"></p>
+      <p id="lock-subtitle" class="lock-subtitle">جاري التحقق من التوقيت الحقيقي...</p>
 
-      <!-- Live Precision Countdown -->
       <div id="countdown-box" class="countdown-box" aria-live="polite">
         <div class="cd-unit">
           <span class="cd-num" id="cd-days" dir="ltr">--</span>
@@ -85,7 +88,6 @@
         </div>
       </div>
 
-      <!-- Locked Button (shakes gently with sweet Egyptian message before midnight) -->
       <div class="lock-action-wrap">
         <button id="locked-try-btn" type="button" class="locked-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -106,7 +108,7 @@
   </section>
 
   <!-- =========================================================
-       STAGE 2: MIDNIGHT CELEBRATION INTERLUDE (00:00:00)
+       STAGE 2: CINEMATIC MIDNIGHT 2027 INTERLUDE
        ========================================================= -->
   <div id="midnight-overlay" class="midnight-overlay" hidden aria-live="assertive">
     <div class="midnight-inner">
@@ -138,11 +140,12 @@
   </dialog>
 
   <!-- =========================================================
-       STAGE 3: THE UNLOCKED 2027 EXPERIENCE (Rendered dynamically ONLY after unlock)
+       STAGE 3: UNLOCKED 2027 CINEMATIC EXPERIENCE (Mounted dynamically ONLY after midnight)
        ========================================================= -->
   <div id="unlocked-root" hidden></div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=2027-3d"></script>
+  <script type="module" src="world3d.js?v=2027-3d"></script>
+  <script src="app.js?v=2027-3d"></script>
 </body>
 </html>
