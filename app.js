@@ -775,7 +775,7 @@
             <div class="wish-minimal">
               <h2 class="section-title">غمّضي عينك.. واتمني أمنية لـ 2027.</h2>
               <p class="wish-minimal-lead">اتمني أمنية في سرك واضغطي على الزرار عشان تطلع للسما.</p>
-              <button id="wish-launch-btn" type="button" class="btn-gold wish-hero-btn">اتمنيت.. أطلقيها في السما</button>
+              <button id="wish-launch-btn" type="button" class="btn-gold wish-hero-btn">اتمنيت.. طلعيها في السما</button>
               <p id="wish-sent-msg" class="wish-sent-msg" role="status" aria-live="polite"></p>
             </div>
           </div>
