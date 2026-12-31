@@ -725,7 +725,7 @@
         <section id="music-section" class="section-block reveal">
           <div class="container">
             <div class="section-heading">
-              <h2 class="section-title">3 أغاني لأول ليلة في 2027.</h2>
+              <h2 class="section-title">${CFG.songs.length} أغاني لأول ليلة في 2027.</h2>
               <p class="section-lead">اختاري أي أغنية وهتشتغل على طول.</p>
             </div>
             <div class="music-shell">

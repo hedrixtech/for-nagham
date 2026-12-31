@@ -176,12 +176,18 @@ window.NEW_YEAR_CONFIG = {
     },
     {
       id: 2,
+      title: "يا عمري",
+      artist: "تومي",
+      youtubeId: "Dyd4c2Zm3YY"
+    },
+    {
+      id: 3,
       title: "كل وعد",
       artist: "وائل جسار",
       youtubeId: "y70feYy4MU0"
     },
     {
-      id: 3,
+      id: 4,
       title: "ويلي",
       artist: "الشامي",
       youtubeId: "tPDCyqws4Ck"
