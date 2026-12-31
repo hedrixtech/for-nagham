@@ -695,31 +695,28 @@
           </div>
         </section>
 
-        <!-- 5. INTERACTIVE CELESTIAL CONSTELLATION ("فخور بيكي") -->
+        <!-- 5. BORDERLESS 3D INTERACTIVE STAR-CATCHING GAME ("فخور بيكي") -->
         <section id="proud-section" class="section-block reveal">
           <div class="container">
-            <div class="section-heading">
-              <h2 class="section-title">6 نجوم مخلياني فخور بيكي أوي.</h2>
-              <p class="section-lead">دوسي على أي نجمة في السما عشان تنور وتقريها.</p>
-            </div>
-            <div class="constellation-layout">
-              <div id="constellation-stage" class="constellation-stage">
-                <svg id="constellation-svg" class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="stars-game-header">
+              <div>
+                <h2 class="section-title">صيدي الـ 6 نجوم في السما.</h2>
+                <p class="section-lead">كل نجمة 3D فيها حاجة مخلياني فخور بيكي أوي.</p>
               </div>
-              <aside class="constellation-spotlight" aria-live="polite">
-                <div>
-                  <div class="spotlight-progress">
-                    <span id="star-counter" class="mono-tag" dir="ltr">1 / 6</span>
-                    <span id="star-lit-status" class="ar-tag">اختاري نجمة</span>
-                  </div>
-                  <h3 id="spotlight-title" class="spotlight-title">${CFG.proudReasons[0].title}</h3>
-                  <p id="spotlight-text" class="spotlight-text">${CFG.proudReasons[0].text}</p>
-                </div>
-                <div class="spotlight-nav">
-                  <button id="star-next-btn" type="button" class="btn-subtle">النجمة اللي بعدها</button>
-                  <button id="star-all-btn" type="button" class="btn-subtle">نوّريهم كلهم</button>
-                </div>
-              </aside>
+              <span id="stars-score-pill" class="stars-score-pill">0 / 6 نجوم</span>
+            </div>
+
+            <!-- Transparent borderless 3D Three.js Star Game Canvas -->
+            <div id="stars-3d-host" class="stars-3d-canvas-wrap" aria-label="لعبة صيد النجوم ثلاثية الأبعاد"></div>
+            <p class="stars-3d-hint">لفّي النجوم بصباعك ودوسي على أي نجمة عشان تصيديها</p>
+
+            <!-- Clean Floating Reveal Panel -->
+            <div class="stars-reveal-panel" aria-live="polite">
+              <h3 id="stars-reveal-title" class="stars-reveal-title">اختاري أول نجمة فوق</h3>
+              <p id="stars-reveal-text" class="stars-reveal-text">كل نجمة هتلمسيها في الـ 3D هتنور دهبي وتوصّل اللي بعدها.</p>
+              <div class="stars-game-actions">
+                <button id="catch-next-star-btn" type="button" class="btn-outline">صيدي النجمة الجاية</button>
+              </div>
             </div>
           </div>
         </section>
@@ -756,18 +753,13 @@
           </div>
         </section>
 
-        <!-- 7. SKY LANTERN WISH LAUNCHER -->
+        <!-- 7. MINIMALIST OPEN-SKY WISH BUTTON ONLY -->
         <section id="wish-section" class="section-block reveal">
           <div class="container">
-            <div class="wish-box">
-              <h2 class="section-title">اكتبي أمنية ليكي في 2027.</h2>
-              <p class="section-lead">ابعتيها في السما.. وأنا بدعي ربنا يحققهالك كلها.</p>
-              <div class="wish-presets" id="wish-presets-host"></div>
-              <form id="wish-form" class="wish-form">
-                <label class="sr-only" for="wish-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">أمنيتك لـ 2027</label>
-                <input id="wish-input" class="wish-input" type="text" maxlength="120" placeholder="اكتبي أمنيتك هنا يا نغم..." />
-                <button type="submit" class="btn-gold">أطلقيها في السما</button>
-              </form>
+            <div class="wish-minimal">
+              <h2 class="section-title">غمّضي عينك.. واتمني أمنية لـ 2027.</h2>
+              <p class="wish-minimal-lead">اتمني أمنية في سرك واضغطي على الزرار عشان تطلع للسما.</p>
+              <button id="wish-launch-btn" type="button" class="btn-gold wish-hero-btn">اتمنيت.. أطلقيها في السما</button>
               <p id="wish-sent-msg" class="wish-sent-msg" role="status" aria-live="polite"></p>
             </div>
           </div>
@@ -933,36 +925,22 @@
       timelineHost.appendChild(el);
     });
 
-    // Interactive Celestial Constellation (6 Proud-of-You Stars)
-    initConstellation();
+    // Borderless 3D Interactive Star-Catching Game
+    initStarsGame3D();
 
-    // Wish Launcher
-    const presetsHost = document.getElementById("wish-presets-host");
-    const wishInput = document.getElementById("wish-input");
+    // Minimalist Single-Button Wish Launcher
     const wishSentMsg = document.getElementById("wish-sent-msg");
-
-    CFG.presetWishes.forEach((preset) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "wish-chip";
-      chip.textContent = preset;
-      chip.addEventListener("click", () => {
-        wishInput.value = preset;
-        wishInput.focus();
-      });
-      presetsHost.appendChild(chip);
-    });
-
-    document.getElementById("wish-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = wishInput.value.trim();
+    let wishCount = 0;
+    document.getElementById("wish-launch-btn").addEventListener("click", () => {
+      wishCount++;
       launchLantern();
-      launchLantern();
+      setTimeout(() => launchLantern(), 260);
+      setTimeout(() => launchLantern(), 540);
       if (window.CELESTIAL_WORLD) window.CELESTIAL_WORLD.triggerBurst();
-      wishInput.value = "";
-      wishSentMsg.textContent = val
-        ? `أمنيتك ("${val}") طلعت للسما.. وأنا بدعي ربنا يحققهالك كلها في 2027.`
-        : "فانوس أمنيتك طلع للسما.. يارب 2027 تكون سنة حنينة عليكي قد طيبة قلبك.";
+      wishSentMsg.textContent =
+        wishCount === 1
+          ? "أمنيتك طلعت للسما.. يارب 2027 تحققلك كل اللي في قلبك يا نغم."
+          : `أمنية رقم ${wishCount} طلعت للسما.. يارب أيامك الجاية كلها فرح وراحة بال.`;
     });
 
     // Fireworks & PDF
@@ -1006,111 +984,56 @@
     }
   }
 
-  function initConstellation() {
-    const stage = document.getElementById("constellation-stage");
-    const svg = document.getElementById("constellation-svg");
-    const titleEl = document.getElementById("spotlight-title");
-    const textEl = document.getElementById("spotlight-text");
-    const counterEl = document.getElementById("star-counter");
-    const statusEl = document.getElementById("star-lit-status");
+  let starsGameCtrl = null;
 
-    // Organic constellation coordinates (% inside stage) — clean separation on both desktop & 390px mobile
-    const coords =
-      window.innerWidth < 720
-        ? [
-            [74, 15],
-            [26, 20],
-            [75, 48],
-            [25, 53],
-            [74, 80],
-            [26, 84]
-          ]
-        : [
-            [82, 22],
-            [52, 16],
-            [20, 26],
-            [78, 68],
-            [48, 76],
-            [18, 66]
-          ];
-    const edges = [
-      [0, 1],
-      [1, 2],
-      [1, 3],
-      [3, 4],
-      [2, 4],
-      [4, 5]
-    ];
+  function initStarsGame3D() {
+    const hostEl = document.getElementById("stars-3d-host");
+    const scorePill = document.getElementById("stars-score-pill");
+    const titleEl = document.getElementById("stars-reveal-title");
+    const textEl = document.getElementById("stars-reveal-text");
+    const nextBtn = document.getElementById("catch-next-star-btn");
 
-    const litSet = new Set([0]);
-    let selectedIdx = 0;
-
-    // Draw SVG constellation lines
-    const lineEls = edges.map(([a, b]) => {
-      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      line.setAttribute("x1", String(coords[a][0]));
-      line.setAttribute("y1", String(coords[a][1]));
-      line.setAttribute("x2", String(coords[b][0]));
-      line.setAttribute("y2", String(coords[b][1]));
-      svg.appendChild(line);
-      return { line, a, b };
-    });
-
-    const nodeEls = CFG.proudReasons.map((item, idx) => {
-      const [x, y] = coords[idx] || [50, 50];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "star-node";
-      btn.style.left = `${x}%`;
-      btn.style.top = `${y}%`;
-      btn.setAttribute("aria-label", item.title);
-      btn.innerHTML = `
-        <span class="star-orb" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        </span>
-        <span class="star-node-label">${item.title}</span>
-      `;
-      btn.addEventListener("click", () => selectStar(idx, true));
-      stage.appendChild(btn);
-      return btn;
-    });
-
-    function selectStar(idx, spark = false) {
-      selectedIdx = (idx + CFG.proudReasons.length) % CFG.proudReasons.length;
-      litSet.add(selectedIdx);
-
-      const item = CFG.proudReasons[selectedIdx];
-      titleEl.textContent = item.title;
-      textEl.textContent = item.text;
-      counterEl.textContent = `${selectedIdx + 1} / ${CFG.proudReasons.length}`;
-      statusEl.textContent =
-        litSet.size === CFG.proudReasons.length
-          ? "السما كلها نورت بيكي"
-          : `${litSet.size} من ${CFG.proudReasons.length} نجوم منورة`;
-
-      nodeEls.forEach((btn, i) => {
-        btn.classList.toggle("is-lit", litSet.has(i));
-        btn.classList.toggle("is-selected", i === selectedIdx);
-      });
-
-      lineEls.forEach(({ line, a, b }) => {
-        line.classList.toggle("is-connected", litSet.has(a) && litSet.has(b));
-      });
-
-      if (spark) {
-        const r = nodeEls[selectedIdx].getBoundingClientRect();
-        explodeAt(r.left + r.width / 2, r.top + r.height / 2, 24);
-      }
+    if (starsGameCtrl && typeof starsGameCtrl.destroy === "function") {
+      starsGameCtrl.destroy();
+      starsGameCtrl = null;
     }
 
-    document.getElementById("star-next-btn").addEventListener("click", () => selectStar(selectedIdx + 1, true));
-    document.getElementById("star-all-btn").addEventListener("click", () => {
-      CFG.proudReasons.forEach((_, i) => litSet.add(i));
-      selectStar(selectedIdx, true);
-      burstCelebration(3, false);
-    });
+    const mountWhenReady = () => {
+      if (typeof window.mountStarsGame3D === "function") {
+        starsGameCtrl = window.mountStarsGame3D({
+          container: hostEl,
+          items: CFG.proudReasons,
+          onCatchStar({ item, caughtCount, total, screenX, screenY }) {
+            titleEl.textContent = item.title;
+            textEl.textContent = item.text;
+            scorePill.textContent =
+              caughtCount === total
+                ? `كل النجوم نورت (${total}/${total})`
+                : `${caughtCount} / ${total} نجوم`;
+            explodeAt(screenX, screenY, 26);
+          },
+          onAllCaught() {
+            nextBtn.textContent = "لفي وشوفي نجمة تانية";
+            burstCelebration(4, false);
+          }
+        });
+      } else {
+        setTimeout(mountWhenReady, 150);
+      }
+    };
 
-    selectStar(0, false);
+    mountWhenReady();
+
+    nextBtn.addEventListener("click", () => {
+      if (starsGameCtrl) {
+        starsGameCtrl.catchNextUncaught();
+      } else {
+        // Fallback if WebGL unavailable
+        const idx = Math.floor(Math.random() * CFG.proudReasons.length);
+        titleEl.textContent = CFG.proudReasons[idx].title;
+        textEl.textContent = CFG.proudReasons[idx].text;
+      }
+    });
   }
 
   /* =========================================================================
